@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+*.egg-info/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# Model files (too large for GitHub)
+medgemma-4b-digital-twin-v1/
+outputs/
+unsloth_compiled_cache/
+*.safetensors
+*.bin
+*.pth
+*.pt
+
+# Training outputs
+*.csv
+*.png
+training_metrics.png
+
+# System
+.DS_Store
+*.swp
+*.swo
+*~
+
+# Logs
+logs/
+*.log

@@ -4,7 +4,7 @@ Fine-tuned Medical AI assistants trained with GRPO (Group Relative Policy Optimi
 
 ## 🤖 Available Models
 
-We offer two production-ready medical AI models, each optimized for different use cases:
+We offer three production-ready medical AI models, each optimized for different use cases:
 
 ### 1. **MedGemma-4B Digital Twin** (Compact & Efficient)
 - **Base Model**: Google's MedGemma-4B-IT
@@ -13,7 +13,14 @@ We offer two production-ready medical AI models, each optimized for different us
 - **Best For**: Consumer GPUs, rapid prototyping, mobile deployment
 - **🔗 Model**: [AhmedSSoliman/medgemma-4b-digital-twin-v1](https://huggingface.co/AhmedSSoliman/medgemma-4b-digital-twin-v1)
 
-### 2. **GPT-OSS-20B Digital Twin** (Large-Scale Performance)
+### 2. **OctoMed-7B Digital Twin** (Multimodal & Balanced) ⭐ NEW
+- **Base Model**: OctoMed-7B (Multimodal Medical AI)
+- **Parameters**: 7 billion (LoRA rank 32)
+- **VRAM**: ~14GB (4-bit quantization)
+- **Best For**: Multimodal medical tasks, balanced performance, clinical reasoning
+- **🔗 Model**: [AhmedSSoliman/octomed-7b-digital-twin-v1](https://huggingface.co/AhmedSSoliman/octomed-7b-digital-twin-v1)
+
+### 3. **GPT-OSS-20B Digital Twin** (Large-Scale Performance)
 - **Base Model**: OpenAI's GPT-OSS-20B
 - **Parameters**: 20 billion (LoRA rank 64)
 - **VRAM**: ~40GB (4-bit quantization)
@@ -38,19 +45,20 @@ Both models share the same training methodology:
 - **Dataset**: [FreedomIntelligence/medical-o1-reasoning-SFT](https://huggingface.co/datasets/FreedomIntelligence/medical-o1-reasoning-SFT)
 - **Reward Functions**: Format compliance + semantic accuracy
 
-## � Model Comparison
+## 📊 Model Comparison
 
-| Feature | MedGemma-4B | GPT-OSS-20B |
-|---------|-------------|-------------|
-| **Parameters** | 4B | 20B |
-| **LoRA Rank** | 32 | 64 |
-| **Context Length** | 2,048 tokens | 4,096 tokens |
-| **VRAM (4-bit)** | ~16GB | ~40GB |
-| **Training Steps** | 200 | 300 |
-| **Format Compliance** | 90%+ | 95%+ |
-| **Semantic Accuracy** | 80%+ | 85%+ |
-| **Inference Speed** | Fast | Medium |
-| **Recommended GPU** | RTX 3090/4090 | A100/H100 |
+| Feature | MedGemma-4B | OctoMed-7B | GPT-OSS-20B |
+|---------|-------------|------------|-------------|
+| **Parameters** | 4B | 7B | 20B |
+| **LoRA Rank** | 32 | 32 | 64 |
+| **Context Length** | 2,048 tokens | 4,096 tokens | 4,096 tokens |
+| **VRAM (4-bit)** | ~16GB | ~14GB | ~40GB |
+| **Training Steps** | 200 | 200 | 300 |
+| **Format Compliance** | 90%+ | 85%+ | 95%+ |
+| **Semantic Accuracy** | 80%+ | 72%+ | 85%+ |
+| **Inference Speed** | Fast | Fast | Medium |
+| **Multimodal** | ❌ | ✅ | ❌ |
+| **Recommended GPU** | RTX 3090/4090 | RTX 3090/4090 | A100/H100 |
 
 ## 🚀 Quick Start
 
@@ -79,7 +87,21 @@ model, tokenizer = FastLanguageModel.from_pretrained(
 FastLanguageModel.for_inference(model)
 ```
 
-### Option 2: GPT-OSS-20B (Large Model)
+### Option 2: OctoMed-7B (Multimodal Model) ⭐ NEW
+
+```python
+from unsloth import FastLanguageModel
+
+# Load the 7B multimodal model (requires ~14GB VRAM)
+model, tokenizer = FastLanguageModel.from_pretrained(
+    "AhmedSSoliman/octomed-7b-digital-twin-v1",
+    max_seq_length=4096,
+    load_in_4bit=True,
+)
+FastLanguageModel.for_inference(model)
+```
+
+### Option 3: GPT-OSS-20B (Large Model)
 
 ```python
 from unsloth import FastLanguageModel
@@ -131,6 +153,13 @@ python test_gpt_oss_20b.py --no-compare
 - **Max Sequence Length**: 2,048 tokens
 - **Training Time**: ~3 hours on A100
 
+### OctoMed-7B Configuration
+- **Training Steps**: 200
+- **Batch Size**: 4 (effective 16 with gradient accumulation)
+- **Learning Rate**: 5e-5 with cosine schedule
+- **Max Sequence Length**: 4,096 tokens
+- **Training Time**: ~5 hours on A100
+
 ### GPT-OSS-20B Configuration
 - **Training Steps**: 300
 - **Batch Size**: 1 (effective 16 with gradient accumulation)
@@ -152,7 +181,8 @@ python test_gpt_oss_20b.py --no-compare
 ## 📝 Repository Files
 
 ### Training Notebooks
-- `DigitalTwins.ipynb` - Complete training notebook for both models
+- `DigitalTwins.ipynb` - Complete training notebook (MedGemma-4B and GPT-OSS-20B)
+- `DigitalTwins-ok.ipynb` - OctoMed-7B training notebook
 
 ### Chat Interfaces
 - `chat_medical_twin.py` - CLI chat for MedGemma-4B
@@ -241,6 +271,13 @@ These models are for **research and educational purposes only**. They are:
 - Safety Referrals: 85%+
 - Average Response: 400 tokens
 
+### OctoMed-7B
+- Format Compliance: 85%+
+- Semantic Accuracy: 72%+
+- Safety Referrals: 82%+
+- Average Response: 450 tokens
+- Multimodal: Vision-language support
+
 ### GPT-OSS-20B
 - Format Compliance: 95%+
 - Semantic Accuracy: 85%+
@@ -260,6 +297,7 @@ These models are for **research and educational purposes only**. They are:
 
 This project uses models with specific usage terms:
 - **MedGemma**: [MedGemma Terms of Use](https://ai.google.dev/gemma/terms)
+- **OctoMed**: Apache 2.0 License
 - **GPT-OSS-20B**: Apache 2.0 License
 
 **Additional Terms**:
@@ -270,6 +308,7 @@ This project uses models with specific usage terms:
 ## 🙏 Acknowledgments
 
 - **Google** for MedGemma base model
+- **OctoMed Team** for OctoMed-7B multimodal base model
 - **OpenAI** for GPT-OSS-20B base model
 - **Unsloth AI** for training optimizations and memory efficiency
 - **FreedomIntelligence** for the medical reasoning dataset
@@ -281,13 +320,13 @@ This project uses models with specific usage terms:
 If you use these models in your research, please cite:
 
 ```bibtex
-@misc{medical-digital-twin-2024,
+@misc{medical-digital-twin-2025,
   author = {Ahmed S. Soliman},
   title = {Medical Digital Twin: Clinical AI with Structured Reasoning},
-  year = {2024},
+  year = {2025},
   publisher = {Hugging Face},
   howpublished = {\url{https://github.com/AhmedSSoliman/medical-digital-twin}},
-  note = {Two medical AI models trained with GRPO: MedGemma-4B and GPT-OSS-20B}
+  note = {Three medical AI models trained with GRPO: MedGemma-4B, OctoMed-7B, and GPT-OSS-20B}
 }
 ```
 
@@ -295,6 +334,7 @@ If you use these models in your research, please cite:
 
 - **GitHub Repository**: [medical-digital-twin](https://github.com/AhmedSSoliman/medical-digital-twin)
 - **MedGemma-4B Model**: [HuggingFace](https://huggingface.co/AhmedSSoliman/medgemma-4b-digital-twin-v1)
+- **OctoMed-7B Model**: [HuggingFace](https://huggingface.co/AhmedSSoliman/octomed-7b-digital-twin-v1)
 - **GPT-OSS-20B Model**: [HuggingFace](https://huggingface.co/AhmedSSoliman/gpt-oss-20b-digital-twin-v1)
 - **Training Dataset**: [FreedomIntelligence/medical-o1-reasoning-SFT](https://huggingface.co/datasets/FreedomIntelligence/medical-o1-reasoning-SFT)
 
@@ -305,5 +345,5 @@ If you use these models in your research, please cite:
 **Email**: Contact via GitHub
 
 ---
-*Last updated: December 8, 2024*  
-*Version: 2.0 - Now with GPT-OSS-20B support*
+*Last updated: December 8, 2025*  
+*Version: 3.0 - Now with OctoMed-7B multimodal support*

@@ -321,7 +321,7 @@ If you use these models in your research, please cite:
 
 ```bibtex
 @misc{medical-digital-twin-2025,
-  author = {Ahmed S. Soliman},
+  author = {Ahmed Soliman},
   title = {Medical Digital Twin: Clinical AI with Structured Reasoning},
   year = {2025},
   publisher = {Hugging Face},
@@ -341,8 +341,8 @@ If you use these models in your research, please cite:
 ## 📧 Contact
 
 **Author**: Ahmed S. Soliman  
-**GitHub**: [@AhmedSSoliman](https://github.com/AhmedSSoliman)  
-**Email**: Contact via GitHub
+**LinkedIn**: [@ahmedssoliman](https://www.linkedin.com/in/ahmedssoliman/)  
+Contact via LinkedIn
 
 ---
 *Last updated: December 8, 2025*  
